@@ -1,0 +1,12 @@
+<h1>Invoices</h1>
+<%= form_with model: Invoice.new do |f| %>
+  <%= f.text_field :number, placeholder: "Invoice number" %>
+  <%= f.text_field :customer, placeholder: "Customer" %>
+  <%= f.number_field :amount_cents, placeholder: "Amount (cents)" %>
+  <%= f.submit "Create invoice" %>
+<% end %>
+<ul>
+  <% @invoices.each do |invoice| %>
+    <li><%= link_to invoice.number, invoice_path(invoice) %> — <%= invoice.status %></li>
+  <% end %>
+</ul>

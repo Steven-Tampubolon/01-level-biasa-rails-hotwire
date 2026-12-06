@@ -1,0 +1,8 @@
+<h1><%= @invoice.number %></h1>
+<p><%= @invoice.customer %></p>
+<p><%= @invoice.amount_cents %></p>
+<p>Status: <%= @invoice.status %></p>
+<%= form_with model: @invoice do |f| %>
+  <%= f.select :status, Invoice.statuses.keys %>
+  <%= f.submit "Update" %>
+<% end %>
